@@ -1,0 +1,20 @@
+[package]
+name = "oodle-lzh"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+description = "Independent decoder for Oodle's LZH compressed format"
+readme = "README.md"
+keywords = ["oodle", "lzh", "compression", "decoder"]
+categories = ["compression"]
+
+[lib]
+name = "oodle_lzh"
+path = "src/lib.rs"
+
+[[bin]]
+name = "oodle-lzh"
+path = "src/bin/oodle-lzh.rs"
+
+[dependencies]
