@@ -71,12 +71,8 @@ impl fmt::Display for Error {
                 write!(f, "unsupported LZH subcode {s}")
             }
             Error::InvalidQuantumHeader => f.write_str("invalid quantum header"),
-            Error::DataQuantumTooLarge => {
-                f.write_str("data quantum is larger than its output")
-            }
-            Error::MissingHuffmanTable => {
-                f.write_str("no Huffman table before data")
-            }
+            Error::DataQuantumTooLarge => f.write_str("data quantum is larger than its output"),
+            Error::MissingHuffmanTable => f.write_str("no Huffman table before data"),
             Error::InvalidHuffmanTable => f.write_str("invalid Huffman table"),
             Error::InvalidDistance => f.write_str("invalid match distance"),
             Error::QuantumOverrun => f.write_str("quantum output overrun"),
@@ -432,22 +428,17 @@ fn parse_huffman(payload: &[u8]) -> Result<(Huffman, usize), Error> {
 const RECENT_BASE: [u16; 20] = [
     2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 17, 21, 25, 29, 37, 45, 61, 93, 157,
 ];
-const RECENT_EXTRA: [u8; 20] = [
-    0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 0,
-];
+const RECENT_EXTRA: [u8; 20] = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 0];
 const CLASS_BASE: [u16; 19] = [
     3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 17, 21, 25, 29, 37, 45, 61, 93, 157,
 ];
-const CLASS_EXTRA: [u8; 19] = [
-    0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 0,
-];
+const CLASS_EXTRA: [u8; 19] = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 0];
 const DIST_BASE: [u32; 23] = [
-    0, 16, 32, 64, 128, 256, 512, 768, 1024, 1536, 2048, 3072, 4096, 5120,
-    6144, 8192, 12288, 16384, 24576, 32768, 49152, 65536, 98304,
+    0, 16, 32, 64, 128, 256, 512, 768, 1024, 1536, 2048, 3072, 4096, 5120, 6144, 8192, 12288,
+    16384, 24576, 32768, 49152, 65536, 98304,
 ];
 const DIST_EXTRA: [u8; 23] = [
-    4, 4, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 10, 10, 11, 12, 12, 13, 13, 14,
-    14, 15, 15,
+    4, 4, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 10, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15,
 ];
 
 /// Decode a length for a base/extra pair, including the base-157 escape.
@@ -471,11 +462,7 @@ fn decode_length(bits: &mut Bits<'_>, base: u16, extra: u8) -> Result<usize, Err
 }
 
 /// Append an overlapping LZ copy of `length` bytes from `distance` bytes back.
-fn append_match(
-    out: &mut Vec<u8>,
-    distance: usize,
-    length: usize,
-) -> Result<(), Error> {
+fn append_match(out: &mut Vec<u8>, distance: usize, length: usize) -> Result<(), Error> {
     let start = out.len();
     if distance == 0 || distance > start {
         return Err(Error::InvalidDistance);
@@ -547,8 +534,7 @@ fn decode_tokens(
                 recent[i] = recent[i - 1];
             }
             recent[0] = distance;
-            let length =
-                decode_length(&mut bits, RECENT_BASE[t], RECENT_EXTRA[t])?;
+            let length = decode_length(&mut bits, RECENT_BASE[t], RECENT_EXTRA[t])?;
             (distance, length)
         } else {
             // Explicit-distance code (spec §5.2).
@@ -556,16 +542,13 @@ fn decode_tokens(
             let class = t / 23;
             let slot = t % 23;
             let dist_base = DIST_BASE[slot];
-            let distance = dist_base as usize
-                + 1
-                + bits.read(DIST_EXTRA[slot] as u32)? as usize;
+            let distance = dist_base as usize + 1 + bits.read(DIST_EXTRA[slot] as u32)? as usize;
             if dist_base != 0 {
                 recent[3] = recent[2];
                 recent[2] = recent[1];
                 recent[1] = distance;
             }
-            let length =
-                decode_length(&mut bits, CLASS_BASE[class], CLASS_EXTRA[class])?;
+            let length = decode_length(&mut bits, CLASS_BASE[class], CLASS_EXTRA[class])?;
             (distance, length)
         };
 
@@ -934,9 +917,6 @@ mod tests {
     fn legacy_header_is_equivalent() {
         // A compressed legacy 0xB7 header with an empty body is truncated, but
         // it must parse as LZH rather than as an invalid header.
-        assert!(matches!(
-            decompress(&[0xB7], 1),
-            Err(Error::TruncatedInput)
-        ));
+        assert!(matches!(decompress(&[0xB7], 1), Err(Error::TruncatedInput)));
     }
 }

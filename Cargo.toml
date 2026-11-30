@@ -6,6 +6,7 @@ rust-version = "1.75"
 license = "MIT OR Apache-2.0"
 description = "Independent decoder for Oodle's LZH compressed format"
 readme = "README.md"
+repository = "https://github.com/Magnetesim/oodle-lzh"
 keywords = ["oodle", "lzh", "compression", "decoder"]
 categories = ["compression"]
 

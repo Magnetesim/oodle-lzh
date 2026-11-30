@@ -1,5 +1,7 @@
 # oodle-lzh
 
+[![CI](https://github.com/Magnetesim/oodle-lzh/actions/workflows/ci.yml/badge.svg)](https://github.com/Magnetesim/oodle-lzh/actions/workflows/ci.yml)
+
 An independent, clean-room decoder for **Oodle LZH** compressed data — the
 `decode type 7, subcode 0` format used by some older games' package files
 (for example Destiny 1 package blocks).
@@ -73,7 +75,8 @@ The stream does not contain the decompressed size: the caller supplies it
 ## Python fallback
 
 `python/oodle_lzh.py` is one file, standard library only, and implements the
-same behaviour and CLI. It is written for readability rather than speed.
+same behaviour and CLI. It is written for readability rather than speed. It
+requires Python 3.7 or newer and is tested on 3.10 and 3.13.
 
 ```sh
 python3 python/oodle_lzh.py decompress 262144 block.lzh block.raw
@@ -87,7 +90,7 @@ raw = decompress(compressed, 262144)
 
 ## Tests
 
-Verify the corpus itself (sizes and SHA-1s):
+Verify the corpus itself (sizes, plus SHA-1s of both `.raw` and `.lzh` files):
 
 ```sh
 python3 tests/check_vectors.py

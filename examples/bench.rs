@@ -30,13 +30,12 @@ fn main() {
     ];
 
     for name in names {
-        let raw = fs::read(dir.join(format!("{name}.raw")))
-            .unwrap_or_else(|e| panic!("{name}.raw: {e}"));
-        let compressed = fs::read(dir.join(format!("{name}.lzh")))
-            .unwrap_or_else(|e| panic!("{name}.lzh: {e}"));
+        let raw =
+            fs::read(dir.join(format!("{name}.raw"))).unwrap_or_else(|e| panic!("{name}.raw: {e}"));
+        let compressed =
+            fs::read(dir.join(format!("{name}.lzh"))).unwrap_or_else(|e| panic!("{name}.lzh: {e}"));
 
-        let out = decompress(&compressed, raw.len())
-            .unwrap_or_else(|e| panic!("{name}: {e}"));
+        let out = decompress(&compressed, raw.len()).unwrap_or_else(|e| panic!("{name}: {e}"));
         assert_eq!(out, raw, "{name}: decoded bytes differ");
         drop(out);
 

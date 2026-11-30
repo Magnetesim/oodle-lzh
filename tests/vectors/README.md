@@ -8,8 +8,11 @@ vectors marked `derived:` or `crafted:` in `manifest.tsv`.
 `manifest.tsv` columns:
 
 ```
-name    raw    compressed    sha1(raw)    notes
+name    raw    compressed    sha1(raw)    sha1_compressed    notes
 ```
+
+`sha1_compressed` pins the `.lzh` files as well as the `.raw` files, so a
+corrupted compressed vector is detected without running a decoder.
 
 `notes` names the format features the vector is meant to exercise; `spec/LZH_FORMAT.md` §10 has the same
 mapping with more detail. Five vectors were added in spec version 1.1 (`crossblock_restart0`, `wholematch_far`,
@@ -26,7 +29,8 @@ Contents:
 * `tests/vectors/*.lzh`, `tests/vectors/*.raw`, `tests/vectors/manifest.tsv` — the LZH corpus (53 vectors).
 * `tests/vectors/lzhlw/` — a second corpus produced from the same generator with compressor index 1, i.e.
   **LZHLW (decode type 0)**, not LZH. Kept as a negative/format-discrimination test (and as the record
-  of the original vector set). It has its own `manifest.tsv` in the old four-column format.
+  of the original vector set). It has its own `manifest.tsv` with the same checksum columns but no
+  `notes` column.
 
 The corpus was produced once with the reference encoder; regenerating it needs that encoder and is not part of this
 repository.

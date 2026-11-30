@@ -853,7 +853,7 @@ This is the normal shape of a real 256 KiB package block.
 
 ## 10. Test vectors
 
-`tests/vectors/manifest.tsv` lists 53 vectors as `name  raw_size  compressed_size  sha1(raw)  notes`.
+`tests/vectors/manifest.tsv` lists 53 vectors as `name  raw_size  compressed_size  sha1(raw)  sha1(compressed)  notes`.
 `tests/vectors/<name>.raw` is the input and `tests/vectors/<name>.lzh` is the compressed stream (one
 block of at most 262144 bytes of output, except the two `multi_*` vectors and the two cross-block
 vectors `crossblock_restart0` / `wholematch_far`, which have two blocks). Every vector round-trips through the reference decoder and through the

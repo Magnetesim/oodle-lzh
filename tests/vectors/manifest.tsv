@@ -1,54 +1,54 @@
-name	raw	compressed	sha1	notes
-empty_1	1	3	5ba93c9db0cff93f52b521d7420e43f6eda2784f	1-byte block; uncompressed block header
-zeros_16k	16384	5	897256b6709e1a4da9daba92b6bde39ccfccd8c1	single memset quantum
-zeros_256k	262144	50	2e000fa7e85759c7f4c254d4d9c33ef481e459a7	16 memset quanta, no entropy layer
-byte_ff_100	100	102	b0c4cf3628c87f77cb52f1727d22ea7fd671c092	uncompressed block header, payload = raw bytes
-ramp_256	256	258	4916d6bdb7f78e6803698cab32d1586ea457dfc8	uncompressed block header (small incompressible-ish ramp)
-ramp_64k	65536	367	f04977267a391b2c8f7ad8e070f149bc19b0fc25	4 data quanta; complex huffman table; length escapes; far distances
-random_1	1	3	2ace62c1befa19e3ea37dd52be9f6d508c5163e6	uncompressed block header, 1 byte
-random_2	2	4	7c0dd5c0640b1b9e5aaf537afe46807082bc6d19	uncompressed block header, 2 bytes
-random_3	3	5	51b48da4dfcfb2404d19fc5812a27cb133e9fba4	uncompressed block header, 3 bytes
-random_15	15	17	d7d5d2ab854193385981d05f61d5aeb4c9dad707	uncompressed block header, 15 bytes
-random_16	16	18	6f9c9deaeabe5ab97078aa862248cceed1f4ccc8	uncompressed block header, 16 bytes
-random_255	255	257	76c22b37226ae5f1fe785d119121fd2e5194bf08	uncompressed block header
-random_256	256	258	a8e8d1bea9420f6436fe43e30337e48826d42904	uncompressed block header
-random_1000	1000	1002	17182a1c581a87282eb5f40f6d1f97f05ff587aa	uncompressed block header
-random_16383	16383	16385	1a4997df4f96b01d8807640d0688146f6c794fbd	uncompressed block header, one byte short of a quantum
-random_16384	16384	16386	404f3ebf1970de82a75fdd5ff7c06c67ec40bcc8	uncompressed block header, exactly one quantum
-random_49159	49159	49161	69224dbfc7370d61ad03863141dc0f7b1af1729c	uncompressed block header, 3 quanta + 7
-random_262144	262144	262146	42a0df3721ec2d2ee0b4129e07bc5f8f706e69bf	uncompressed block header, full 256 KiB block
-text_100	100	102	7dfb18ed5d681c36b74af067910404de818daa6c	uncompressed block header (text too short to compress)
-text_5000	5000	887	84394e1dd2604fcab18a779d173152cc5862f94f	partial last quantum; complex huffman table; recent-distance codes; len escape
-text_16384	16384	2451	6da42849a118f2214602ca99490e923b9a606fee	one full data quantum; simple huffman table; recent-distance codes
-text_50000	50000	6921	6b7303a5c8bdf163397285eefece21303ac6a5e7	4 data quanta, table reuse (flag1=0 on later quanta), len escapes
-text_262144	262144	35676	932017aa2cf72b39b5a6bbd9b4f5be1f5094f902	full block, 16 data quanta, table reuse, len escapes
-repeat_p1	131072	26	566956680c93e036c04e1c399d09528f5cbeae15	8 memset quanta
-repeat_p2	131072	63	ddc4ae25209d3c44ae2e054cc73135ead2bd4433	8 data quanta; tiny tables; long matches (len >= 157 escape)
-repeat_p3	131072	77	d7973aad17e4ef5b3e914753a5a2c0af83689eb5	8 data quanta; tiny alphabet; very long matches (escape)
-repeat_p7	131072	88	cff53d31769b0ad6db6bca71969e08dc9f67a47e	8 data quanta; periodic data
-repeat_p64	131072	175	eafbd0e8303330b6fc7238816cda5a9deb583aa0	8 data quanta; far matches
-repeat_p1000	131072	1144	e1b20e367ae8b3f0a0c20d2767bc0de193395f0b	8 data quanta
-repeat_p5000	131072	5143	626e9d027c774ad8ef4625e06188c9968af27a52	8 data quanta; long matches
-records_256k	262144	165028	67b5d19f9f736957b179116f6842a4e60609d7c7	full block, 16 data quanta, many recent-distance codes
-mix0_262144	262144	82929	506f3522f86b5d69bec18e583c86713355e8afd3	full block; runs, literals and far matches; len escapes
-mix1_262144	262144	80260	7b355124fe719c01fc4701715c795079ee0287fa	full block; runs, literals and far matches; len escapes
-mix2_81920	81920	23874	a30336b115ccb4610d9da4930d68617b2fcbb44f	5 data quanta; runs/literals/far matches; partial last quantum
-mix3_70001	70001	18591	fa445e1138187878d11bea0d365b762233bc827c	5 data quanta; runs/literals/far matches; partial last quantum
-mix4_123456	123456	37522	aaf1dbe1238be194bcaf8344bd5448bc2204c51d	8 data quanta; runs/literals/far matches; partial last quantum
-mix5_262141	262141	81174	e6e39d91ee3e697a41ee2c35fa37de6da94c4d8b	full block, 16 data quanta, partial last quantum
-stored_q_32k	32768	16503	4e29f0ad8d98a8644f72746334b81701237365f0	compressed block containing a stored quantum (quantum kind 2)
-fardist_116k	116384	108330	bc851c441f01117e66c86a0ed77275360f6b14d8	long distances (>= 64 KiB), stored + data quanta, table reuse
-period2_16k	16384	15	2b9aabccbe356c8947b9ab8338b71bdfb0f39fa1	simple huffman table (mode 0) with a tiny alphabet; 15-byte payload
-longrun_13k	13289	1065	1f5ea8d8a76c112d64fec6b8da441d1f31def88c	single long match (length escape), partial last quantum
-text_1000	1000	26	e3db7fb294e5a4061e47c7b6547a1df80f12afa3	small complex huffman table; recent-distance code; len escape
-multi_text_600000	600000	81012	daaa63a1b2ed74f91ddf90f0b92d75427b64011c	3 blocks (block header at every 262144 output bytes); partial last block
-multi_repeat_300000	300000	1286	35c2f731280ae0a245b6bef5947a71e50aed5d67	2 blocks of periodic data; second block header mid-pattern
-text_5000_oldhdr	5000	886	84394e1dd2604fcab18a779d173152cc5862f94f	derived: text_5000 with the old 1-byte 0xB7 header
-oldhdr_mix	81920	23873	a30336b115ccb4610d9da4930d68617b2fcbb44f	derived: old 1-byte header over a mixed block
-crossblock_restart0	278528	45284	7db3510f34d64de836affe237231848eb1db2542	2 blocks; block 2 has restart=0 and its first token is a match at distance 131072 into block 1 (cross-block match history; also a one-symbol match-code table)
-wholematch_far	278528	45279	eb7dc895ae6fa1b8b8d981f9c2332791b833cdb9	2 blocks; block 2 is a whole-match quantum at distance 262144 (> 128 KiB, no 131072 cap)
-cks_data_16k	16384	2454	6da42849a118f2214602ca99490e923b9a606fee	derived: text_16384 with use-checksums set; a 3-byte checksum precedes the one data quantum's payload
-cks_mixed_64k	65536	16413	0a236442c8303ec1ac566e0256509b0b9fb59bf6	crafted, use-checksums set: data quantum (has checksum), memset (none), stored (has checksum), whole-match (none) - pins which quantum kinds carry checksum bytes
-onesym_match_32k	49152	23566	b4672a13e2000b3fb7acc2c0bc1a10ee69bbcb8e	crafted: a one-symbol table whose symbol is a match code (explicit, then a recent-distance code); zero bits per symbol, distance/length extra bits still follow
-codelen_delta_16k	16384	2074	0db4f07449c88b938406586d8e8de6576158ee1c	crafted: a complex table whose code-length sequence drops from four 16-bit codes to a 1-bit code, so one delta needs a 25-zero rice prefix (spec 3.2: rice's unary count is a delta magnitude, not bounded by the alphabet size)
-wholematch_32k	32768	16392	64892e840c75fa22035aac9518d45f13fe70a564	crafted: stored quantum followed by a whole-match quantum (kind 0)
+name	raw	compressed	sha1	sha1_compressed	notes
+empty_1	1	3	5ba93c9db0cff93f52b521d7420e43f6eda2784f	333f395f6a13bed4de164f9a349d38ea3d5daf6f	1-byte block; uncompressed block header
+zeros_16k	16384	5	897256b6709e1a4da9daba92b6bde39ccfccd8c1	428c94de6f6f91f498d01429517c6c17a722164f	single memset quantum
+zeros_256k	262144	50	2e000fa7e85759c7f4c254d4d9c33ef481e459a7	90b3cd73e48cc765c5ba1f0a525c2e4190cccefb	16 memset quanta, no entropy layer
+byte_ff_100	100	102	b0c4cf3628c87f77cb52f1727d22ea7fd671c092	6dc162cacb36d578416c52ed53c16a6676f4f8ad	uncompressed block header, payload = raw bytes
+ramp_256	256	258	4916d6bdb7f78e6803698cab32d1586ea457dfc8	d654f8b74db549eb191cb02ed4c35b930c6d6696	uncompressed block header (small incompressible-ish ramp)
+ramp_64k	65536	367	f04977267a391b2c8f7ad8e070f149bc19b0fc25	0aacc7d93a01432672c821bcd25dc0b1294ac0fd	4 data quanta; complex huffman table; length escapes; far distances
+random_1	1	3	2ace62c1befa19e3ea37dd52be9f6d508c5163e6	745edb1f2f4f0d56112c13a7037562bf0480d64c	uncompressed block header, 1 byte
+random_2	2	4	7c0dd5c0640b1b9e5aaf537afe46807082bc6d19	702ea4580883070f6baac7e84f7cd29fb54c20d8	uncompressed block header, 2 bytes
+random_3	3	5	51b48da4dfcfb2404d19fc5812a27cb133e9fba4	148660b012c1cb50fa53155d29814b4016289a56	uncompressed block header, 3 bytes
+random_15	15	17	d7d5d2ab854193385981d05f61d5aeb4c9dad707	971af4cbfae1513291cd87d43a28e82ad26ba4c4	uncompressed block header, 15 bytes
+random_16	16	18	6f9c9deaeabe5ab97078aa862248cceed1f4ccc8	2bc67a645f1cc967b02846f8f0328b7a027efa11	uncompressed block header, 16 bytes
+random_255	255	257	76c22b37226ae5f1fe785d119121fd2e5194bf08	da1042f64e08ce075a0e7eedbb0eac1cddae58ca	uncompressed block header
+random_256	256	258	a8e8d1bea9420f6436fe43e30337e48826d42904	316bd8e6e13c05fe1c11c4c8b35f6291e2639e8f	uncompressed block header
+random_1000	1000	1002	17182a1c581a87282eb5f40f6d1f97f05ff587aa	21d736fca50eef2b592f91a8e95cf6b66c229983	uncompressed block header
+random_16383	16383	16385	1a4997df4f96b01d8807640d0688146f6c794fbd	3f812afed177b7cd2e20030596c804b21a6e427b	uncompressed block header, one byte short of a quantum
+random_16384	16384	16386	404f3ebf1970de82a75fdd5ff7c06c67ec40bcc8	8c6bb08512705403695f8f39960a654680bd1ef6	uncompressed block header, exactly one quantum
+random_49159	49159	49161	69224dbfc7370d61ad03863141dc0f7b1af1729c	cccebe319fbb52847f5f1a7fa75d21c80db8e38c	uncompressed block header, 3 quanta + 7
+random_262144	262144	262146	42a0df3721ec2d2ee0b4129e07bc5f8f706e69bf	bcd9f2a2f40b2e68fd2b835cf0a0133beedac1ec	uncompressed block header, full 256 KiB block
+text_100	100	102	7dfb18ed5d681c36b74af067910404de818daa6c	12301141bcde22b157926990dbdeffcb1b873139	uncompressed block header (text too short to compress)
+text_5000	5000	887	84394e1dd2604fcab18a779d173152cc5862f94f	a5eec43662dbb6acf296ea6d6bbe6b37541f1955	partial last quantum; complex huffman table; recent-distance codes; len escape
+text_16384	16384	2451	6da42849a118f2214602ca99490e923b9a606fee	3a70b9fae719cb974137d8855f8b4d965dacb425	one full data quantum; simple huffman table; recent-distance codes
+text_50000	50000	6921	6b7303a5c8bdf163397285eefece21303ac6a5e7	ceaf7e20699f35e3cdc6115aaa2203113df391a2	4 data quanta, table reuse (flag1=0 on later quanta), len escapes
+text_262144	262144	35676	932017aa2cf72b39b5a6bbd9b4f5be1f5094f902	f583ec6373961955823dbddcd1171f561fc132dc	full block, 16 data quanta, table reuse, len escapes
+repeat_p1	131072	26	566956680c93e036c04e1c399d09528f5cbeae15	a347ca639d328571af4568a960543874f35073f9	8 memset quanta
+repeat_p2	131072	63	ddc4ae25209d3c44ae2e054cc73135ead2bd4433	b397b9b7d7ca2ff621e6217de0afcf4bc1069481	8 data quanta; tiny tables; long matches (len >= 157 escape)
+repeat_p3	131072	77	d7973aad17e4ef5b3e914753a5a2c0af83689eb5	2560988179d539352d21481f7dfa53fa8f155e5b	8 data quanta; tiny alphabet; very long matches (escape)
+repeat_p7	131072	88	cff53d31769b0ad6db6bca71969e08dc9f67a47e	3f4f586db2d40cf292e87dc30c30fe917b2aa083	8 data quanta; periodic data
+repeat_p64	131072	175	eafbd0e8303330b6fc7238816cda5a9deb583aa0	2886fe324fef17c865de999b88dd002f7ef28306	8 data quanta; far matches
+repeat_p1000	131072	1144	e1b20e367ae8b3f0a0c20d2767bc0de193395f0b	7ae7dee7b4cd374b14b506aad825ca6ea984e091	8 data quanta
+repeat_p5000	131072	5143	626e9d027c774ad8ef4625e06188c9968af27a52	a98f8ba9e3e8b543c34287df19afd9dbd4f869b5	8 data quanta; long matches
+records_256k	262144	165028	67b5d19f9f736957b179116f6842a4e60609d7c7	5ad81122999fe9299624f4b017df59aa1f740cec	full block, 16 data quanta, many recent-distance codes
+mix0_262144	262144	82929	506f3522f86b5d69bec18e583c86713355e8afd3	42e5856c224cfd628a30dacdadfd722f4d78c852	full block; runs, literals and far matches; len escapes
+mix1_262144	262144	80260	7b355124fe719c01fc4701715c795079ee0287fa	cbe1dcaac1ceeefaa295579219e425f0b8650041	full block; runs, literals and far matches; len escapes
+mix2_81920	81920	23874	a30336b115ccb4610d9da4930d68617b2fcbb44f	68e3ac42e945c806a8a509867d02ee3cdef71f3c	5 data quanta; runs/literals/far matches; partial last quantum
+mix3_70001	70001	18591	fa445e1138187878d11bea0d365b762233bc827c	38700fb55ed9cfc24628eded52eec6ab7ea837cb	5 data quanta; runs/literals/far matches; partial last quantum
+mix4_123456	123456	37522	aaf1dbe1238be194bcaf8344bd5448bc2204c51d	a0de4c33ab194fe8677377c5ee5033af0c3f9e53	8 data quanta; runs/literals/far matches; partial last quantum
+mix5_262141	262141	81174	e6e39d91ee3e697a41ee2c35fa37de6da94c4d8b	62931625d02dc68e0c04f5bccac3bd07ae42fd63	full block, 16 data quanta, partial last quantum
+stored_q_32k	32768	16503	4e29f0ad8d98a8644f72746334b81701237365f0	847dd0003545d07171d7b169038a9bc272a50fd5	compressed block containing a stored quantum (quantum kind 2)
+fardist_116k	116384	108330	bc851c441f01117e66c86a0ed77275360f6b14d8	32321ae267b5f8c4c0b320c60255b879d06e7645	long distances (>= 64 KiB), stored + data quanta, table reuse
+period2_16k	16384	15	2b9aabccbe356c8947b9ab8338b71bdfb0f39fa1	a5e9fc9cfc42d1580a1519a0197db2ea80c560ea	simple huffman table (mode 0) with a tiny alphabet; 15-byte payload
+longrun_13k	13289	1065	1f5ea8d8a76c112d64fec6b8da441d1f31def88c	ac7070669a43637589f99f40c5aac624cef725b7	single long match (length escape), partial last quantum
+text_1000	1000	26	e3db7fb294e5a4061e47c7b6547a1df80f12afa3	895ae5a25fd9894f375082777997d1c3aa3c50cb	small complex huffman table; recent-distance code; len escape
+multi_text_600000	600000	81012	daaa63a1b2ed74f91ddf90f0b92d75427b64011c	f68ec0fbe4f674296424e466db8aa8f1c0d9ec31	3 blocks (block header at every 262144 output bytes); partial last block
+multi_repeat_300000	300000	1286	35c2f731280ae0a245b6bef5947a71e50aed5d67	7a8aae03e54c1b82efcea208f55cd500904fbaad	2 blocks of periodic data; second block header mid-pattern
+text_5000_oldhdr	5000	886	84394e1dd2604fcab18a779d173152cc5862f94f	a5594e4f770c85534ae5c7b9c22947f021e42a1f	derived: text_5000 with the old 1-byte 0xB7 header
+oldhdr_mix	81920	23873	a30336b115ccb4610d9da4930d68617b2fcbb44f	d56709b1a241e65ec6f5a5e86e9e36625737abb6	derived: old 1-byte header over a mixed block
+crossblock_restart0	278528	45284	7db3510f34d64de836affe237231848eb1db2542	e34953cf17e8833f30c0dad6951ada0654e8ebbc	2 blocks; block 2 has restart=0 and its first token is a match at distance 131072 into block 1 (cross-block match history; also a one-symbol match-code table)
+wholematch_far	278528	45279	eb7dc895ae6fa1b8b8d981f9c2332791b833cdb9	c4e4caa5551cf43db750d41a4e73316fb8e2bff3	2 blocks; block 2 is a whole-match quantum at distance 262144 (> 128 KiB, no 131072 cap)
+cks_data_16k	16384	2454	6da42849a118f2214602ca99490e923b9a606fee	29b6851a260886e5d77b690aad9822bada5b8f9e	derived: text_16384 with use-checksums set; a 3-byte checksum precedes the one data quantum's payload
+cks_mixed_64k	65536	16413	0a236442c8303ec1ac566e0256509b0b9fb59bf6	c7e352c2f387393baae241805cdf4e96601ec481	crafted, use-checksums set: data quantum (has checksum), memset (none), stored (has checksum), whole-match (none) - pins which quantum kinds carry checksum bytes
+onesym_match_32k	49152	23566	b4672a13e2000b3fb7acc2c0bc1a10ee69bbcb8e	5ab5f27f0cf1d29e9b8e48950e3542f5ba788433	crafted: a one-symbol table whose symbol is a match code (explicit, then a recent-distance code); zero bits per symbol, distance/length extra bits still follow
+codelen_delta_16k	16384	2074	0db4f07449c88b938406586d8e8de6576158ee1c	d6f9ecf66800418188d5a360dbc0b339ad895469	crafted: a complex table whose code-length sequence drops from four 16-bit codes to a 1-bit code, so one delta needs a 25-zero rice prefix (spec 3.2: rice's unary count is a delta magnitude, not bounded by the alphabet size)
+wholematch_32k	32768	16392	64892e840c75fa22035aac9518d45f13fe70a564	bdca255181f234423b61cddc707e3633a4bc0c94	crafted: stored quantum followed by a whole-match quantum (kind 0)

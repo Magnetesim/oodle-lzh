@@ -17,12 +17,14 @@ struct Vector {
 }
 
 fn vectors_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("tests").join("vectors")
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests")
+        .join("vectors")
 }
 
 fn read_manifest(path: &Path) -> Vec<Vector> {
-    let text = fs::read_to_string(path)
-        .unwrap_or_else(|e| panic!("cannot read {}: {e}", path.display()));
+    let text =
+        fs::read_to_string(path).unwrap_or_else(|e| panic!("cannot read {}: {e}", path.display()));
     let mut lines = text.lines();
     let header = lines.next().expect("manifest has a header");
     let columns: Vec<&str> = header.split('\t').collect();
@@ -76,12 +78,7 @@ fn sha1(data: &[u8]) -> [u8; 20] {
         let mut w = [0u32; 80];
         for (i, word) in w.iter_mut().take(16).enumerate() {
             let j = i * 4;
-            *word = u32::from_be_bytes([
-                chunk[j],
-                chunk[j + 1],
-                chunk[j + 2],
-                chunk[j + 3],
-            ]);
+            *word = u32::from_be_bytes([chunk[j], chunk[j + 1], chunk[j + 2], chunk[j + 3]]);
         }
         for i in 16..80 {
             w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
@@ -256,8 +253,8 @@ fn spec_1_2_rice_prefix_bound_vector_decodes() {
     let name = "codelen_delta_16k";
     let compressed = fs::read(dir.join(format!("{name}.lzh"))).unwrap();
     let raw = fs::read(dir.join(format!("{name}.raw"))).unwrap();
-    let decoded = decompress(&compressed, raw.len())
-        .unwrap_or_else(|e| panic!("{name}: decode failed: {e}"));
+    let decoded =
+        decompress(&compressed, raw.len()).unwrap_or_else(|e| panic!("{name}: decode failed: {e}"));
     assert_eq!(decoded, raw, "{name}: decoded bytes differ");
 }
 
@@ -276,10 +273,8 @@ fn lzhlw_corpus_never_decodes_correctly_and_never_panics() {
         let raw = fs::read(dir.join(format!("{}.raw", row.name)))
             .unwrap_or_else(|e| panic!("{}: cannot read .raw: {e}", row.name));
 
-        let result = catch_unwind(AssertUnwindSafe(|| {
-            decompress(&compressed, row.raw_size)
-        }))
-        .unwrap_or_else(|_| panic!("{}: decoder panicked on LZHLW input", row.name));
+        let result = catch_unwind(AssertUnwindSafe(|| decompress(&compressed, row.raw_size)))
+            .unwrap_or_else(|_| panic!("{}: decoder panicked on LZHLW input", row.name));
 
         if let Ok(decoded) = result {
             assert_ne!(
