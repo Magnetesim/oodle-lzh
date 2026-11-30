@@ -3,7 +3,8 @@
 
 This is an independent implementation written from ``spec/LZH_FORMAT.md`` and the
 public test vectors only.  It is intentionally readable rather than fast, and it
-doubles as an executable description of the format.
+doubles as an executable description of the format.  See ``oodle_lzh_fast.py``
+for an optional faster adapter.
 
     decompress(data: bytes, size: int) -> bytes
     python3 python/oodle_lzh.py decompress SIZE [IN [OUT]]

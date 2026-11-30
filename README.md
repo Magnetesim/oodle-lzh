@@ -11,7 +11,7 @@ This repository contains:
 * a dependency-free Rust crate (`oodle-lzh`) with a library and a command-line
   front end;
 * a single-file, standard-library-only Python decoder that doubles as an
-  executable description of the format;
+  executable description of the format, plus an optional faster adapter;
 * the public test-vector corpus under `tests/vectors/`.
 
 The decoder was written from `spec/LZH_FORMAT.md` and the vectors only. It is
@@ -78,6 +78,11 @@ The stream does not contain the decompressed size: the caller supplies it
 same behaviour and CLI. It is written for readability rather than speed. It
 requires Python 3.7 or newer and is tested on 3.10 and 3.13.
 
+`python/oodle_lzh_fast.py` is an optional adapter for callers that need more
+speed. It imports the readable decoder and swaps in a buffered bit reader and
+an inlined Huffman decode path, while reusing the same block, table and token
+logic. It is roughly 1.3x faster on decode-heavy vectors.
+
 ```sh
 python3 python/oodle_lzh.py decompress 262144 block.lzh block.raw
 
@@ -107,6 +112,19 @@ Check the Python decoder:
 
 ```sh
 python3 tests/check_vectors.py --decoder "python3 python/oodle_lzh.py decompress {size}"
+```
+
+Check the optional fast Python adapter:
+
+```sh
+python3 tests/check_vectors.py --decoder "python3 python/oodle_lzh_fast.py decompress {size}"
+```
+
+Compare the readable and fast decoders on every vector, the LZHLW negatives,
+truncations, bit flips and random malformed input:
+
+```sh
+python3 tests/compare_decoders.py
 ```
 
 `cargo test --release` runs the Rust integration tests in `tests/vectors.rs`:
@@ -150,10 +168,12 @@ src/lib.rs                 Rust decoder
 src/bin/oodle-lzh.rs       Rust CLI
 examples/bench.rs          in-process throughput benchmark
 tests/vectors.rs           Rust corpus/robustness tests
-python/oodle_lzh.py        Python decoder and CLI
+python/oodle_lzh.py         readable Python decoder and CLI
+python/oodle_lzh_fast.py    optional faster Python adapter
 spec/LZH_FORMAT.md         the format specification
 tests/vectors/             public vectors (and the lzhlw negatives)
 tests/check_vectors.py     corpus/decoder checker
+tests/compare_decoders.py  readable-vs-fast differential test
 ```
 
 ## License

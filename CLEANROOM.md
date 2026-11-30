@@ -54,9 +54,11 @@ The Rust crate and the Python fallback were written from the specification:
 
 The two implementations were developed against the same vector corpus. The
 Python file is intentionally readable and is also an executable description of
-the format. The Rust crate is the fast implementation, using a 16-bit
-first-level Huffman lookup table, a small multi-byte bit window, and
-overlapping copies inside one output vector.
+the format. An optional ``python/oodle_lzh_fast.py`` adapter reuses that file
+and replaces only the bit reader and Huffman hot path; it does not duplicate
+the block, table or token logic. The Rust crate is the fast implementation,
+using a 16-bit first-level Huffman lookup table, a small multi-byte bit window,
+and overlapping copies inside one output vector.
 
 ## Questions answered by specification 1.1
 
@@ -113,6 +115,10 @@ examples in §8 and §9.1.
   reports 53/53.
 * `python3 tests/check_vectors.py --decoder "python3 python/oodle_lzh.py decompress {size}"`
   reports 53/53.
+* `python3 tests/compare_decoders.py` checks the optional fast adapter against
+  the readable decoder on every vector, the LZHLW negative corpus, truncations,
+  bit flips and random malformed inputs; both must produce identical output or
+  the same `LZHError`.
 * The Python implementation was additionally exercised on every truncation
   and bit-flip variant used by the Rust robustness test, and on random
   malformed inputs; no case raised an exception other than `LZHError` (some
